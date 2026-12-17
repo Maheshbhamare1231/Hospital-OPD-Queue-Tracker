@@ -9,8 +9,14 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 class Settings(BaseSettings):
     DATABASE_URL: str
+
     OTP_SECRET: str
     OTP_DELIVERY_MODE: str = "console"
+
+    JWT_SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
     APP_ENV: str = "development"
 
     model_config = SettingsConfigDict(

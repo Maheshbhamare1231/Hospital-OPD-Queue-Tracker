@@ -1,4 +1,4 @@
-from datetime import datetime
+﻿from datetime import datetime
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
@@ -10,7 +10,7 @@ class StaffCreateRequest(BaseModel):
     full_name: str = Field(min_length=2, max_length=150)
     email: EmailStr
     phone: str | None = Field(default=None, max_length=20)
-    password: str = Field(min_length=8, max_length=128)
+    password: str = Field(min_length=6, max_length=128)
 
 
 class DoctorCreateRequest(StaffCreateRequest):
@@ -49,3 +49,16 @@ class DoctorProfileResponse(BaseModel):
 class DoctorAccountResponse(BaseModel):
     user: StaffAccountResponse
     doctor: DoctorProfileResponse
+
+
+class StaffUpdateRequest(BaseModel):
+    full_name: str | None = Field(default=None, min_length=2, max_length=150)
+    phone: str | None = Field(default=None, max_length=20)
+
+
+class StaffStatusUpdateRequest(BaseModel):
+    is_active: bool
+
+
+class StaffPasswordResetRequest(BaseModel):
+    new_password: str = Field(min_length=6, max_length=128)
